@@ -45,7 +45,6 @@
   dw = diff --color-words
   ds = diff --name-status
   merged = branch --merged
-  delete-merged = !git branch --merged | grep -vE '(\\*|main|master)' | xargs git branch -d
   force-push = push --force-with-lease --force-if-includes
   g = grep --heading
   l = log
