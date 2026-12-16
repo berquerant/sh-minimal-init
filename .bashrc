@@ -64,6 +64,7 @@ alias s='g s'
 alias gg='g g'
 alias p='g p'
 alias glogj='${SH_MINIMAL_INIT_ROOT}/git-log-json.sh'
+alias gprune='${SH_MINIMAL_INIT_ROOT}/git-prune-gone.sh'
 groot() {
   cd "$(git root)" || return 1
 }
