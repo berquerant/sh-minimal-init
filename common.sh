@@ -63,18 +63,6 @@ exec_query() {
   fi
 }
 
-# run command or echo command.
-#
-# $1 : required. command.
-# $2 : echo $1 if true else run $1.
-run_or_dry() {
-  if $2; then
-    echo "$1"
-  else
-    echo "$1" | bash
-  fi
-}
-
 # run command array or print shell-escaped command.
 #
 # $1 : print command if "true", else execute command directly.
