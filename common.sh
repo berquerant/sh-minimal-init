@@ -75,6 +75,21 @@ run_or_dry() {
   fi
 }
 
+# run command array or print shell-escaped command.
+#
+# $1 : print command if "true", else execute command directly.
+# $2... : command and arguments.
+run_or_dry_cmd() {
+  local -r __dry="$1"
+  shift
+  if [ "$__dry" = "true" ]; then
+    printf '%q ' "$@"
+    echo
+  else
+    "$@"
+  fi
+}
+
 # get current time with ms accuracy.
 stopwatch() {
   date +"%F %T.%N"
