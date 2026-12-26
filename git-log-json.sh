@@ -4,4 +4,4 @@ d="$(
   cd "$(dirname "$0")" || exit 1
   pwd
 )"
-python "${d}/git-log-json.py" "$@"
+python3 "${d}/git-log-json.py" "$@"

@@ -18,26 +18,36 @@ FORMAT_MAP = {
     "subject": "%s",
     "body": "%b",
 }
-format_sep = "|||"
-format_kv_sep = "__=__"
-format_arg = format_sep.join(sorted(
-    k + format_kv_sep + v for k, v in FORMAT_MAP.items()
-))
-format_quote_right = "'''___"
+FIELD_KEYS = sorted(FORMAT_MAP.keys())
+FIELD_SEP = "\x00"
+RECORD_SEP = "\x1e"
+format_arg = "%x00".join(FORMAT_MAP[k] for k in FIELD_KEYS)
 cmd = [
     "git",
     "log",
-    f"--pretty=format:{format_arg}{format_quote_right}",
+    f"--pretty=format:{format_arg}%x1e",
     f"--date=format:{DATETIME_FORMAT}",
     *sys.argv[1:],
 ]
-p = subprocess.run(cmd, check=True, text=True, stdout=subprocess.PIPE, stderr=None)
-result = p.stdout.rstrip().removesuffix(format_quote_right)
-for line in result.split(format_quote_right):
-    line = line.lstrip()
-    d = {}
-    for x in line.split(format_sep):
-        k, v = x.split(format_kv_sep, 1)
-        d[k] = v
+p = subprocess.run(
+    cmd,
+    check=True,
+    encoding="utf-8",
+    errors="replace",
+    stdout=subprocess.PIPE,
+    stderr=None,
+)
+if not p.stdout:
+    sys.exit(0)
+for record in p.stdout.split(RECORD_SEP):
+    record = record.lstrip("\r\n")
+    if not record:
+        continue
+    values = record.split(FIELD_SEP)
+    if len(values) != len(FIELD_KEYS):
+        raise ValueError(
+            f"Unexpected field count: expected {len(FIELD_KEYS)}, got {len(values)}"
+        )
+    d = dict(zip(FIELD_KEYS, values))
     d["parents"] = d["parents"].split()
-    print(json.dumps(d, separators=(',', ':')))
+    print(json.dumps(d, separators=(",", ":")))

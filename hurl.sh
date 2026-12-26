@@ -24,23 +24,24 @@ main() {
   fi
 
   shift
-  local cmd='curl -s -o /dev/null'
+  local -a cmd=(curl -s -o /dev/null)
   case "$op" in
-  "s") cmd="${cmd} -w %{http_code}" ;;
-  "r") cmd="${cmd} -D -" ;;
-  "v") cmd="${cmd} -v" ;;
-  "j") cmd="${cmd} -w %{json}" ;;
-  "h") cmd="${cmd} -w %{header_json}" ;;
+  "s") cmd+=(-w '%{http_code}') ;;
+  "r") cmd+=(-D -) ;;
+  "v") cmd+=(-v) ;;
+  "j") cmd+=(-w '%{json}') ;;
+  "h") cmd+=(-w '%{header_json}') ;;
   *)
     __help
     return 1
     ;;
   esac
-  cmd="${cmd} $*"
+  cmd+=("$@")
   if [ -n "$DRY" ]; then
-    echo "$cmd"
+    printf '%q ' "${cmd[@]}"
+    echo
   else
-    $cmd
+    "${cmd[@]}"
   fi
 }
 

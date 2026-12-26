@@ -18,7 +18,7 @@ if [ -n "$DRY" ]; then
 fi
 
 exec_or_dry() {
-  run_or_dry "$1" "${is_dry}"
+  run_or_dry_cmd "${is_dry}" "$@"
 }
 
 is_rm=false
@@ -35,9 +35,9 @@ fi
 exec_query "Are you sure?" "Bye!"
 
 if "$is_rm"; then
-  exec_or_dry "rm -f ${HOME}/sh-minimal-init"
+  exec_or_dry rm -f "${HOME}/sh-minimal-init"
 else
-  exec_or_dry "ln -snvf ${d} ${HOME}/sh-minimal-init"
+  exec_or_dry ln -snvf "${d}" "${HOME}/sh-minimal-init"
 fi
 
 dotfiles=(
@@ -54,9 +54,9 @@ fi
 
 for df in "${dotfiles[@]}"; do
   if "$is_rm"; then
-    exec_or_dry "rm -f ${HOME}/${df}"
+    exec_or_dry rm -f "${HOME}/${df}"
   else
-    exec_or_dry "ln -snvf ${d}/${df} ${HOME}/"
+    exec_or_dry ln -snvf "${d}/${df}" "${HOME}/"
   fi
 done
 
