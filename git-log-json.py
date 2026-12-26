@@ -29,14 +29,17 @@ cmd = [
     f"--date=format:{DATETIME_FORMAT}",
     *sys.argv[1:],
 ]
-p = subprocess.run(
-    cmd,
-    check=True,
-    encoding="utf-8",
-    errors="replace",
-    stdout=subprocess.PIPE,
-    stderr=None,
-)
+try:
+    p = subprocess.run(
+        cmd,
+        check=True,
+        encoding="utf-8",
+        errors="replace",
+        stdout=subprocess.PIPE,
+        stderr=None,
+    )
+except subprocess.CalledProcessError as e:
+    sys.exit(e.returncode)
 if not p.stdout:
     sys.exit(0)
 for record in p.stdout.split(RECORD_SEP):
