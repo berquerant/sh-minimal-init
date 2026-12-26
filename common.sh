@@ -77,30 +77,3 @@ run_or_dry_cmd() {
     "$@"
   fi
 }
-
-# get current time with ms accuracy.
-stopwatch() {
-  date +"%F %T.%N"
-}
-
-# mkdir if not exists, and cd.
-#
-# $1 : required. directory.
-ensure_cd() {
-  mkdir -p "$1"
-  cd "$1" || return 1
-}
-
-# remove extension
-#
-# $1 : required
-rmext() {
-  echo "${1%.*}"
-}
-
-# get extension
-#
-# $1 : required
-getext() {
-  echo "${1##*.}"
-}
