@@ -13,7 +13,11 @@ export EMACSD="${HOME}/.emacs.d"
 # history
 #
 export HISTSIZE=10000
-export HISTFILE=~/.history_zsh # avoid the tragedy that zsh loads histories
+if [ -n "${ZSH_VERSION:-}" ]; then
+  export HISTFILE=~/.history_zsh
+else
+  export HISTFILE=~/.bash_history
+fi
 export SAVEHIST=1000000
 export LESSHISTFILE=- # no histories for less
 
@@ -26,7 +30,9 @@ alias cp='cp -i'
 alias mv='mv -i'
 alias watch='watch -cd'
 alias less='less -R'
-alias history='history -t "%F %T"'
+if [ -n "${ZSH_VERSION:-}" ]; then
+  alias history='history -t "%F %T"'
+fi
 alias l='ls -la'
 alias t='cat'
 alias y='echo'
@@ -63,8 +69,6 @@ alias mm='m -m'
 alias s='g s'
 alias gg='g g'
 alias p='g p'
-alias glogj='${SH_MINIMAL_INIT_ROOT}/git-log-json.sh'
-alias gprune='${SH_MINIMAL_INIT_ROOT}/git-prune-gone.sh'
 groot() {
   cd "$(git root)" || return 1
 }
@@ -109,39 +113,8 @@ dateseq() {
 }
 
 #
-# kubernetes
-#
-alias k='kubectl'
-alias kk='kubectl kustomize'
-alias kr='kubectl get --raw'
-alias kv='kubectl -v=8'
-alias kx='kubectl explain'
-alias krun='${SH_MINIMAL_INIT_ROOT}/k8s-run.sh'
-alias k8s-skeleton='${SH_MINIMAL_INIT_ROOT}/k8s-skeleton.sh'
-alias k8s-gcc='${SH_MINIMAL_INIT_ROOT}/k8s-grep-container-command.sh'
-alias hutil='${SH_MINIMAL_INIT_ROOT}/k8s-helm-util/k8s-helm-util.sh'
-kgetall() {
-  kubectl get "$(kubectl api-resources --namespaced=true --verbs=list --output=name | xargs | tr ' ' ',')" "$@"
-}
-
-#
-# subversion
-#
-alias svnlog='${SH_MINIMAL_INIT_ROOT}/svnlog.sh'
-alias svndiff='svn diff --diff-cmd ${SH_MINIMAL_INIT_ROOT}/svndiff.sh'
-
-#
 # tmux
 #
 alias tmux='tmux -2'
-alias tns='tmux new -s'
-alias tls='tmux ls'
-alias tlsc='tmux lsc'
 alias ta='tmux a -t'
-alias tks='tmux kill-session -t'
 alias tkill='tmux kill-server'
-
-#
-# util
-#
-alias hurl='${SH_MINIMAL_INIT_ROOT}/hurl.sh'

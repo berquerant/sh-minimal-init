@@ -10,9 +10,7 @@ My minimal configuration of bash, zsh, git.
 - bash
 - zsh
 - git
-- subversion
 - tmux
-- kubernetes
 
 ## Usage
 
